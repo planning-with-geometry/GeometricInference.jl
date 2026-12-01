@@ -9,7 +9,7 @@ using GeometricInference
     k = SqExponentialKernel()
 
     @testset "1. VI with Newton update" begin
-        flow = GradientFlow(KL(), (Newton() * FisherRao()) ↓ FullRankGaussian())
+        flow = GradientFlow(KL(), (Newton() * FisherRao())↓FullRankGaussian())
         @test flow isa GradientFlow{KL,<:ProjectedGeometry}
         @test flow.geometry.geometry isa PreconditionedGeometry{Newton,FisherRao}
         @test flow.geometry.family isa FullRankGaussian
@@ -24,7 +24,7 @@ using GeometricInference
     end
 
     @testset "3. Multiple Gaussian VI with SVGD repulsion" begin
-        flow = GradientFlow((Wasserstein() ⊕ 0.5 * Stein(k)) ↓ GaussianMixture(5))
+        flow = GradientFlow((Wasserstein() ⊕ 0.5 * Stein(k))↓GaussianMixture(5))
         @test flow.geometry isa ProjectedGeometry{<:SumGeometry,<:GaussianMixture}
         @test flow.geometry.family.n_components == 5
         g1, g2 = flow.geometry.geometry.geometries
