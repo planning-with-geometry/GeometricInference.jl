@@ -1,0 +1,13 @@
+name = "GeometricInference"
+uuid = "2d86bdd8-dad0-4ab3-8820-30e3ea1cfc52"
+authors = ["Amirabbas Asadi"]
+version = "1.0.0-DEV"
+
+[compat]
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

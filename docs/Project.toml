@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+GeometricInference = "2d86bdd8-dad0-4ab3-8820-30e3ea1cfc52"
+
+[sources]
+GeometricInference = {path = ".."}
