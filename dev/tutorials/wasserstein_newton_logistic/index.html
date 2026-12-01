@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Wasserstein Newton Flow · GeometricInference.jl</title><meta name="title" content="Wasserstein Newton Flow · GeometricInference.jl"/><meta property="og:title" content="Wasserstein Newton Flow · GeometricInference.jl"/><meta property="twitter:title" content="Wasserstein Newton Flow · GeometricInference.jl"/><meta name="description" content="Documentation for GeometricInference.jl."/><meta property="og:description" content="Documentation for GeometricInference.jl."/><meta property="twitter:description" content="Documentation for GeometricInference.jl."/><meta property="og:url" content="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/wasserstein_newton_logistic/"/><meta property="twitter:url" content="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/wasserstein_newton_logistic/"/><link rel="canonical" href="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/wasserstein_newton_logistic/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">GeometricInference.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../grammar/">Grammar</a></li><li><a class="tocitem" href="../../execution/">Execution</a></li><li><a class="tocitem" href="../../supported_models/">Supported Models</a></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../turing_demo/">Using with Turing models</a></li><li class="is-active"><a class="tocitem" href>Wasserstein Newton Flow</a><ul class="internal"><li><a class="tocitem" href="#1.-Generate-Synthetic-Data-(Unstandardized-Covariate)"><span>1. Generate Synthetic Data (Unstandardized Covariate)</span></a></li><li><a class="tocitem" href="#2.-Define-the-Turing-Model"><span>2. Define the Turing Model</span></a></li><li><a class="tocitem" href="#3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)"><span>3. Exact 2D Posterior on a Grid (Ground Truth)</span></a></li><li><a class="tocitem" href="#4.-Configure-Samplers-and-Run-Per-Step-Diagnostics"><span>4. Configure Samplers and Run Per-Step Diagnostics</span></a></li><li><a class="tocitem" href="#5.-Visualize-2D-Posterior-Contours-and-Particle-Clouds"><span>5. Visualize 2D Posterior Contours &amp; Particle Clouds</span></a></li><li><a class="tocitem" href="#6.-Marginal-Posterior-Densities"><span>6. Marginal Posterior Densities</span></a></li><li><a class="tocitem" href="#7.-Per-Step-Convergence-Comparison"><span>7. Per-Step Convergence Comparison</span></a></li></ul></li><li><a class="tocitem" href="../variational_inference_banana/">Bures–Wasserstein</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Wasserstein Newton Flow</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Wasserstein Newton Flow</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/planning-with-geometry/GeometricInference.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/planning-with-geometry/GeometricInference.jl/blob/main/docs/src/tutorials/wasserstein_newton_logistic.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Ordinary-Wasserstein-vs.-Wasserstein-Newton-on-Bayesian-Logistic-Regression"><a class="docs-heading-anchor" href="#Ordinary-Wasserstein-vs.-Wasserstein-Newton-on-Bayesian-Logistic-Regression">Ordinary Wasserstein vs. Wasserstein Newton on Bayesian Logistic Regression</a><a id="Ordinary-Wasserstein-vs.-Wasserstein-Newton-on-Bayesian-Logistic-Regression-1"></a><a class="docs-heading-anchor-permalink" href="#Ordinary-Wasserstein-vs.-Wasserstein-Newton-on-Bayesian-Logistic-Regression" title="Permalink"></a></h1><p>In this tutorial we compare ordinary Wasserstein gradient flow (<code>Wasserstein()</code>) against Wasserstein Newton flow (<code>Newton() * Wasserstein()</code>) on a 2D Bayesian logistic regression model with an <strong>unstandardized</strong> covariate.</p><p>When a covariate has a large scale (here <span>$x_i \sim \mathcal{N}(0, 15^2)$</span>), the posterior is strongly anisotropic: the curvature along the slope <span>$\beta_1$</span> is orders of magnitude larger than along the intercept <span>$\beta_0$</span>.</p><ul><li><strong>Ordinary Wasserstein</strong> (overdamped Langevin) is bottlenecked by the stiffest direction (<span>$\beta_1$</span>), forcing a tiny step size that mixes slowly along <span>$\beta_0$</span>.</li><li><strong>Wasserstein Newton</strong> preconditions the transport by the target Hessian, rescaling each direction automatically and converging in far fewer steps.</li></ul><pre><code class="language-julia hljs">using GeometricInference
+using Turing
+using AbstractMCMC
+using ADTypes: AutoForwardDiff
+using Distributions
+using LogExpFunctions: logistic, log1pexp, logsumexp
+using LinearAlgebra
+using Statistics
+using Random
+using CairoMakie</code></pre><h2 id="1.-Generate-Synthetic-Data-(Unstandardized-Covariate)"><a class="docs-heading-anchor" href="#1.-Generate-Synthetic-Data-(Unstandardized-Covariate)">1. Generate Synthetic Data (Unstandardized Covariate)</a><a id="1.-Generate-Synthetic-Data-(Unstandardized-Covariate)-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Generate-Synthetic-Data-(Unstandardized-Covariate)" title="Permalink"></a></h2><pre><code class="language-julia hljs">rng = MersenneTwister(42)
+
+N_obs = 256
+β₀_true = -0.8
+β₁_true = 0.15
+
+x_data = randn(rng, N_obs) .* 15.0
+p_true = logistic.(β₀_true .+ β₁_true .* x_data)
+y_data = [rand(rng) &lt; p ? 1 : 0 for p in p_true]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">256-element Vector{Int64}:
+ 0
+ 0
+ 0
+ 0
+ 1
+ 1
+ 1
+ 0
+ 0
+ 0
+ ⋮
+ 1
+ 0
+ 1
+ 0
+ 0
+ 0
+ 1
+ 0
+ 0</code></pre><h2 id="2.-Define-the-Turing-Model"><a class="docs-heading-anchor" href="#2.-Define-the-Turing-Model">2. Define the Turing Model</a><a id="2.-Define-the-Turing-Model-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Define-the-Turing-Model" title="Permalink"></a></h2><pre><code class="language-julia hljs">@model function bayesian_logistic(x, y)
+    β₀ ~ Normal(0.0, 3.0)
+    β₁ ~ Normal(0.0, 1.0)
+    for i in eachindex(y)
+        y[i] ~ BernoulliLogit(β₀ + β₁ * x[i])
+    end
+end
+
+model = bayesian_logistic(x_data, y_data)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">DynamicPPL.Model{typeof(Main.bayesian_logistic), (:x, :y), (), (), Tuple{Vector{Float64}, Vector{Int64}}, Tuple{}, DynamicPPL.DefaultContext, false}(Main.bayesian_logistic, (x = [18.154230330735555, -1.1849790658287647, 6.052677112341332, 4.349266759695915, -1.0056335119531632, 9.209696562954075, 15.254170164969205, -0.8079599113502614, -8.555808558917407, -12.866051356032312  …  20.63607963202909, 18.332678641878882, -13.622085320554277, 31.517189619857508, -10.57569246647953, -3.8508077544357637, -4.064309395376788, 13.42880727195011, -0.8175200465463333, -5.4503187318540895], y = [0, 0, 0, 0, 1, 1, 1, 0, 0, 0  …  1, 1, 0, 1, 0, 0, 0, 1, 0, 0]), NamedTuple(), DynamicPPL.DefaultContext())</code></pre><h2 id="3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)"><a class="docs-heading-anchor" href="#3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)">3. Exact 2D Posterior on a Grid (Ground Truth)</a><a id="3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)" title="Permalink"></a></h2><p>Because the model is 2D, we can evaluate the exact unnormalized log-posterior on a dense grid to obtain exact contours, marginals, means, and standard deviations.</p><pre><code class="language-julia hljs">function log_unnorm_posterior(β₀, β₁, x, y)
+    lp = logpdf(Normal(0.0, 3.0), β₀) + logpdf(Normal(0.0, 1.0), β₁)
+    for i in eachindex(y)
+        η = β₀ + β₁ * x[i]
+        lp += y[i] * η - log1pexp(η)
+    end
+    return lp
+end
+
+β₀_grid = range(-2.5, 1.0; length=200)
+β₁_grid = range(0.0, 0.35; length=200)
+dβ₀ = step(β₀_grid)
+dβ₁ = step(β₁_grid)
+
+log_Z_grid = [log_unnorm_posterior(b0, b1, x_data, y_data) for b0 in β₀_grid, b1 in β₁_grid]
+log_norm = logsumexp(log_Z_grid) + log(dβ₀ * dβ₁)
+post_grid = exp.(log_Z_grid .- log_norm)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">200×200 Matrix{Float64}:
+ 1.63154e-68  1.49561e-67  1.3522e-66   …  9.02197e-20  5.88302e-20
+ 6.86496e-68  6.28921e-67  5.68153e-66     1.07422e-19  6.98254e-20
+ 2.87222e-67  2.62972e-66  2.37367e-65     1.27269e-19  8.24647e-20
+ 1.19481e-66  1.09325e-65  9.85979e-65     1.50031e-19  9.69084e-20
+ 4.94131e-66  4.51844e-65  4.07165e-64     1.75982e-19  1.13316e-19
+ 2.03148e-65  1.85644e-64  1.67144e-63  …  2.0539e-19   1.31841e-19
+ 8.30182e-65  7.58158e-64  6.8201e-63      2.38513e-19  1.52631e-19
+ 3.37197e-64  3.0774e-63   2.76587e-62     2.7559e-19   1.75816e-19
+ 1.36115e-63  1.24141e-62  1.11475e-61     3.16833e-19  2.01511e-19
+ 5.4601e-63   4.9764e-62   4.46461e-61     3.62418e-19  2.29805e-19
+ ⋮                                      ⋱               
+ 4.73555e-47  3.32475e-46  2.24023e-45     1.06268e-46  5.61261e-47
+ 1.17169e-47  8.21532e-47  5.52978e-46     4.5884e-47   2.42637e-47
+ 2.85173e-48  1.99685e-47  1.34272e-46     1.97051e-47  1.04333e-47
+ 6.82814e-49  4.77498e-48  3.20755e-47     8.41705e-48  4.46228e-48
+ 1.60861e-49  1.12346e-48  7.53926e-48  …  3.57604e-48  1.8983e-48
+ 3.72911e-50  2.60109e-49  1.74382e-48     1.51115e-48  8.03243e-49
+ 8.50786e-51  5.92678e-50  3.96961e-49     6.35151e-49  3.38067e-49
+ 1.91051e-51  1.32923e-50  8.89446e-50     2.65528e-49  1.41525e-49
+ 4.22326e-52  2.93467e-51  1.96188e-50     1.1041e-49   5.893e-50</code></pre><p>Exact marginals</p><pre><code class="language-julia hljs">marg_β₀ = vec(sum(post_grid; dims=2)) .* dβ₁
+marg_β₁ = vec(sum(post_grid; dims=1)) .* dβ₀</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">200-element Vector{Float64}:
+ 5.291604157899354e-25
+ 4.1951931459920245e-24
+ 3.1744747883678676e-23
+ 2.2929624345087526e-22
+ 1.581238312912091e-21
+ 1.0412692324791061e-20
+ 6.549424702515528e-20
+ 3.9359094150872107e-19
+ 2.2606520910340017e-18
+ 1.2414535060248592e-17
+ ⋮
+ 4.6237436643733475e-17
+ 2.759955138391874e-17
+ 1.645213537637478e-17
+ 9.794015765183605e-18
+ 5.8226896044679194e-18
+ 3.457136991772793e-18
+ 2.0499590749998265e-18
+ 1.2139889650410114e-18
+ 7.18009648993682e-19</code></pre><p>Exact posterior mean and standard deviations</p><pre><code class="language-julia hljs">μ_exact = [
+    sum(β₀_grid .* marg_β₀) * dβ₀,
+    sum(β₁_grid .* marg_β₁) * dβ₁,
+]
+σ_exact = [
+    sqrt(sum((β₀_grid .- μ_exact[1]) .^ 2 .* marg_β₀) * dβ₀),
+    sqrt(sum((β₁_grid .- μ_exact[2]) .^ 2 .* marg_β₁) * dβ₁),
+]
+
+println(&quot;Exact posterior mean: &quot;, round.(μ_exact; digits=4))
+println(&quot;Exact posterior std:  &quot;, round.(σ_exact; digits=4))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Exact posterior mean: [-0.8588, 0.1306]
+Exact posterior std:  [0.1816, 0.0165]</code></pre><h2 id="4.-Configure-Samplers-and-Run-Per-Step-Diagnostics"><a class="docs-heading-anchor" href="#4.-Configure-Samplers-and-Run-Per-Step-Diagnostics">4. Configure Samplers and Run Per-Step Diagnostics</a><a id="4.-Configure-Samplers-and-Run-Per-Step-Diagnostics-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Configure-Samplers-and-Run-Per-Step-Diagnostics" title="Permalink"></a></h2><p>Ordinary Wasserstein requires a small step size (<code>dt = 5e-4</code>) to remain stable along the high-curvature <span>$\beta_1$</span> direction. Wasserstein Newton preconditions by the Hessian and can safely take much larger steps (<code>dt = 0.1</code>).</p><pre><code class="language-julia hljs">n_particles = 150
+n_steps = 80
+ad = AutoForwardDiff()
+
+sampler_w = GeometricSampler(
+    GradientFlow(Wasserstein());
+    dt=5e-4,
+    n_particles=n_particles,
+    ad=ad,
+)
+
+sampler_wn = GeometricSampler(
+    GradientFlow(Newton() * Wasserstein());
+    dt=0.1,
+    n_particles=n_particles,
+    ad=ad,
+)
+
+
+function run_with_diagnostics(rng, model, sampler, n_steps, μ_ref, σ_ref)
+    mean_err = Vector{Float64}(undef, n_steps)
+    std_err = Vector{Float64}(undef, n_steps)
+
+    transition, state = AbstractMCMC.step(rng, model, sampler)
+    for k in 1:n_steps
+        X = transition.particles
+        μ_hat = vec(mean(X; dims=2))
+        σ_hat = vec(std(X; dims=2))
+        mean_err[k] = norm((μ_hat .- μ_ref) ./ σ_ref)
+        std_err[k] = norm((σ_hat .- σ_ref) ./ σ_ref)
+        if k &lt; n_steps
+            transition, state = AbstractMCMC.step(rng, model, sampler, state)
+        end
+    end
+    return transition.particles, mean_err, std_err
+end
+
+X_w, mean_err_w, std_err_w = run_with_diagnostics(
+    MersenneTwister(100), model, sampler_w, n_steps, μ_exact, σ_exact
+)
+X_wn, mean_err_wn, std_err_wn = run_with_diagnostics(
+    MersenneTwister(100), model, sampler_wn, n_steps, μ_exact, σ_exact
+)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">([-0.5218706317557096 -0.9977101673759685 … -0.8298840935968906 -0.8703950994880725; 0.1349987568682883 0.12608486657302054 … 0.12917169591912053 0.13017901556660597], [10.498024229836682, 32.3949969453729, 139.00489439297175, 735.5390604697427, 919.6951718272279, 2082.612851851467, 567.6609056623988, 708.7730066262874, 6279.4314819182255, 3888.140329164484  …  0.33812378649888203, 0.31680864995503355, 0.2975575252236993, 0.28017895448948027, 0.2644978488140743, 0.25035434167206905, 0.23760266816324047, 0.2261100101949012, 0.21575566573763064, 0.2064299702557647], [150.96779303560524, 1606.2669380041252, 5963.082265634773, 2182.872700886715, 3029.113125225321, 6536.668216736864, 516.58265436954, 686.6964612531871, 6120.64825634585, 3484.3848540574286  …  0.6940280806088035, 0.6974961135945439, 0.700857402971612, 0.7041171558082719, 0.7072802517484411, 0.7103512663409103, 0.7133344977244083, 0.7162340584678465, 0.7190537245318657, 0.7217970464368517])</code></pre><h2 id="5.-Visualize-2D-Posterior-Contours-and-Particle-Clouds"><a class="docs-heading-anchor" href="#5.-Visualize-2D-Posterior-Contours-and-Particle-Clouds">5. Visualize 2D Posterior Contours &amp; Particle Clouds</a><a id="5.-Visualize-2D-Posterior-Contours-and-Particle-Clouds-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Visualize-2D-Posterior-Contours-and-Particle-Clouds" title="Permalink"></a></h2><pre><code class="language-julia hljs">fig_2d = Figure(size=(900, 400))
+
+for (col_idx, (title_str, X_mat, col)) in enumerate([
+    (&quot;Ordinary Wasserstein (dt = 5e-4)&quot;, X_w, :steelblue),
+    (&quot;Wasserstein Newton (dt = 0.05)&quot;, X_wn, :darkorange),
+])
+    ax = Axis(
+        fig_2d[1, col_idx];
+        title=title_str,
+        xlabel=&quot;β₀ (intercept)&quot;,
+        ylabel=&quot;β₁ (slope)&quot;,
+    )
+    contour!(ax, β₀_grid, β₁_grid, post_grid; levels=8, color=(:black, 0.55), linewidth=1.2)
+    scatter!(ax, X_mat[1, :], X_mat[2, :]; color=(col, 0.65), markersize=7, label=&quot;Particles&quot;)
+    scatter!(ax, [μ_exact[1]], [μ_exact[2]]; color=:red, marker=:star5, markersize=16, label=&quot;Exact mean&quot;)
+    xlims!(ax, -2.5, 1.0)
+    ylims!(ax, 0.0, 0.35)
+    axislegend(ax; position=:rt)
+end
+
+fig_2d</code></pre><img src="4646c618.png" alt="Example block output" width="900" height="400"/><h2 id="6.-Marginal-Posterior-Densities"><a class="docs-heading-anchor" href="#6.-Marginal-Posterior-Densities">6. Marginal Posterior Densities</a><a id="6.-Marginal-Posterior-Densities-1"></a><a class="docs-heading-anchor-permalink" href="#6.-Marginal-Posterior-Densities" title="Permalink"></a></h2><pre><code class="language-julia hljs">fig_marg = Figure(size=(850, 580))
+
+param_info = [
+    (1, &quot;β₀ (intercept)&quot;, β₀_grid, marg_β₀),
+    (2, &quot;β₁ (slope)&quot;, β₁_grid, marg_β₁),
+]
+
+for (row_idx, (method_name, X_mat, col)) in enumerate([
+    (&quot;Wasserstein&quot;, X_w, :steelblue),
+    (&quot;Wasserstein Newton&quot;, X_wn, :darkorange),
+])
+    for (col_idx, (dim, pname, grid, exact_dens)) in enumerate(param_info)
+        ax = Axis(
+            fig_marg[row_idx, col_idx];
+            title=&quot;$(method_name): $(pname)&quot;,
+            xlabel=pname,
+            ylabel=&quot;Density&quot;,
+        )
+        hist!(ax, X_mat[dim, :]; normalization=:pdf, bins=18, color=(col, 0.6), label=method_name)
+        lines!(ax, grid, exact_dens; color=:black, linewidth=2.2, label=&quot;Exact&quot;)
+        xlims!(ax, first(grid), last(grid))
+        axislegend(ax; position=:rt)
+    end
+end
+
+fig_marg</code></pre><img src="cda9ee60.png" alt="Example block output" width="850" height="580"/><h2 id="7.-Per-Step-Convergence-Comparison"><a class="docs-heading-anchor" href="#7.-Per-Step-Convergence-Comparison">7. Per-Step Convergence Comparison</a><a id="7.-Per-Step-Convergence-Comparison-1"></a><a class="docs-heading-anchor-permalink" href="#7.-Per-Step-Convergence-Comparison" title="Permalink"></a></h2><pre><code class="language-julia hljs">steps = 1:n_steps
+fig_conv = Figure(size=(850, 360))
+
+ax1 = Axis(
+    fig_conv[1, 1];
+    title=&quot;Standardized Mean Error vs. Step&quot;,
+    xlabel=&quot;Step&quot;,
+    ylabel=&quot;‖(μ̂ − μ) / σ‖₂&quot;,
+    yscale=log10,
+)
+lines!(ax1, steps, mean_err_w; color=:steelblue, linewidth=2.2, label=&quot;Wasserstein&quot;)
+lines!(ax1, steps, mean_err_wn; color=:darkorange, linewidth=2.2, label=&quot;Wasserstein Newton&quot;)
+axislegend(ax1; position=:rt)
+
+ax2 = Axis(
+    fig_conv[1, 2];
+    title=&quot;Relative Std Error vs. Step&quot;,
+    xlabel=&quot;Step&quot;,
+    ylabel=&quot;‖(σ̂ − σ) / σ‖₂&quot;,
+    yscale=log10,
+)
+lines!(ax2, steps, std_err_w; color=:steelblue, linewidth=2.2, label=&quot;Wasserstein&quot;)
+lines!(ax2, steps, std_err_wn; color=:darkorange, linewidth=2.2, label=&quot;Wasserstein Newton&quot;)
+axislegend(ax2; position=:rt)
+
+fig_conv</code></pre><img src="525563e8.png" alt="Example block output" width="850" height="360"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../turing_demo/">« Using with Turing models</a><a class="docs-footer-nextpage" href="../variational_inference_banana/">Bures–Wasserstein »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:22">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

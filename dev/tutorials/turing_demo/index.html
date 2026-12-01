@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Using with Turing models · GeometricInference.jl</title><meta name="title" content="Using with Turing models · GeometricInference.jl"/><meta property="og:title" content="Using with Turing models · GeometricInference.jl"/><meta property="twitter:title" content="Using with Turing models · GeometricInference.jl"/><meta name="description" content="Documentation for GeometricInference.jl."/><meta property="og:description" content="Documentation for GeometricInference.jl."/><meta property="twitter:description" content="Documentation for GeometricInference.jl."/><meta property="og:url" content="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/turing_demo/"/><meta property="twitter:url" content="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/turing_demo/"/><link rel="canonical" href="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/turing_demo/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">GeometricInference.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../grammar/">Grammar</a></li><li><a class="tocitem" href="../../execution/">Execution</a></li><li><a class="tocitem" href="../../supported_models/">Supported Models</a></li><li><span class="tocitem">Tutorials</span><ul><li class="is-active"><a class="tocitem" href>Using with Turing models</a><ul class="internal"><li><a class="tocitem" href="#1.-Synthetic-Data-and-Turing-Model"><span>1. Synthetic Data &amp; Turing Model</span></a></li><li><a class="tocitem" href="#2.-Sampling-with-Different-Geometric-Flows"><span>2. Sampling with Different Geometric Flows</span></a></li><li><a class="tocitem" href="#3.-Comparing-Posterior-Samples-of-(α,-β)"><span>3. Comparing Posterior Samples of <code>(α, β)</code></span></a></li><li><a class="tocitem" href="#4.-Posterior-Predictive-Regression-Lines-(SVGD)"><span>4. Posterior Predictive Regression Lines (SVGD)</span></a></li></ul></li><li><a class="tocitem" href="../wasserstein_newton_logistic/">Wasserstein Newton Flow</a></li><li><a class="tocitem" href="../variational_inference_banana/">Bures–Wasserstein</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Using with Turing models</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Using with Turing models</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/planning-with-geometry/GeometricInference.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/planning-with-geometry/GeometricInference.jl/blob/main/docs/src/tutorials/turing_demo.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Bayesian-Linear-Regression-with-Turing.jl"><a class="docs-heading-anchor" href="#Bayesian-Linear-Regression-with-Turing.jl">Bayesian Linear Regression with Turing.jl</a><a id="Bayesian-Linear-Regression-with-Turing.jl-1"></a><a class="docs-heading-anchor-permalink" href="#Bayesian-Linear-Regression-with-Turing.jl" title="Permalink"></a></h1><p>In this tutorial, we fit a minimal Bayesian linear regression model in <code>Turing.jl</code> using three different particle flows from <code>GeometricInference.jl</code>—<strong>SVGD</strong>, <strong>Wasserstein–Fisher–Rao (WFR)</strong>, and <strong>Wasserstein (ULA)</strong>—and visualize the posterior samples with <code>CairoMakie.jl</code>.</p><pre><code class="language-julia hljs">using Random
+using Statistics
+using Turing
+using ADTypes
+using ForwardDiff
+using GeometricInference
+using CairoMakie</code></pre><h2 id="1.-Synthetic-Data-and-Turing-Model"><a class="docs-heading-anchor" href="#1.-Synthetic-Data-and-Turing-Model">1. Synthetic Data &amp; Turing Model</a><a id="1.-Synthetic-Data-and-Turing-Model-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Synthetic-Data-and-Turing-Model" title="Permalink"></a></h2><p>We generate 40 observations from <span>$y_i = \alpha + \beta x_i + \epsilon_i$</span> with <span>$\alpha = 1.5$</span>, <span>$\beta = 2.0$</span>, and <span>$\sigma = 0.6$</span>.</p><pre><code class="language-julia hljs">rng = MersenneTwister(42)
+α_true, β_true, σ_true = 1.5, 2.0, 0.6
+
+x = range(-2.0, 2.0; length=40) |&gt; collect
+y = α_true .+ β_true .* x .+ σ_true .* randn(rng, length(x))
+
+@model function bayesian_regression(x, y)
+    α ~ Normal(0.0, 5.0)
+    β ~ Normal(0.0, 5.0)
+    σ ~ Exponential(1.0)
+    for i in eachindex(y)
+        y[i] ~ Normal(α + β * x[i], σ)
+    end
+end
+
+model = bayesian_regression(x, y);</code></pre><h2 id="2.-Sampling-with-Different-Geometric-Flows"><a class="docs-heading-anchor" href="#2.-Sampling-with-Different-Geometric-Flows">2. Sampling with Different Geometric Flows</a><a id="2.-Sampling-with-Different-Geometric-Flows-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Sampling-with-Different-Geometric-Flows" title="Permalink"></a></h2><p><code>GeometricInference.jl</code> automatically links constrained parameters (like <code>σ &gt; 0</code>) to unconstrained space via <code>DynamicPPL.LinkAll()</code> and maps the final particles back.</p><pre><code class="language-julia hljs">init = InitFromParams((; α=0.0, β=0.0, σ=1.0))
+
+# 1. Stein Variational Gradient Descent (SVGD)
+svgd = GeometricSampler(
+    GradientFlow(Stein(MedianRBF()));
+    dt=0.005,
+    n_particles=80,
+    ad=AutoForwardDiff(),
+)
+chain_svgd = sample(rng, model, svgd, 300; initial_params=init, progress=false)
+
+# 2. Wasserstein–Fisher–Rao (WFR)
+wfr = GeometricSampler(
+    GradientFlow(Wasserstein() ⊕ 0.5 * FisherRao());
+    dt=0.002,
+    n_particles=80,
+    ess_threshold=0.5,
+    ad=AutoForwardDiff(),
+)
+chain_wfr = sample(rng, model, wfr, 400; initial_params=init, progress=false)
+
+# 3. Wasserstein Gradient Flow (ULA particle ensemble)
+ula = GeometricSampler(
+    GradientFlow(Wasserstein());
+    dt=0.001,
+    n_particles=80,
+    ad=AutoForwardDiff(),
+)
+chain_ula = sample(rng, model, ula, 500; initial_params=init, progress=false);</code></pre><h2 id="3.-Comparing-Posterior-Samples-of-(α,-β)"><a class="docs-heading-anchor" href="#3.-Comparing-Posterior-Samples-of-(α,-β)">3. Comparing Posterior Samples of <code>(α, β)</code></a><a id="3.-Comparing-Posterior-Samples-of-(α,-β)-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Comparing-Posterior-Samples-of-(α,-β)" title="Permalink"></a></h2><pre><code class="language-julia hljs">extract_params(ch) = (
+    α = vec(ch[@varname(α)]),
+    β = vec(ch[@varname(β)]),
+    σ = vec(ch[@varname(σ)]),
+)
+
+res_svgd = extract_params(chain_svgd)
+res_wfr  = extract_params(chain_wfr)
+res_ula  = extract_params(chain_ula)
+
+fig1 = Figure(size=(900, 320))
+
+for (i, (name, res, col)) in enumerate([
+    (&quot;SVGD&quot;, res_svgd, :royalblue),
+    (&quot;WFR&quot;,  res_wfr,  :darkorange),
+    (&quot;ULA&quot;,  res_ula,  :seagreen),
+])
+    ax = Axis(
+        fig1[1, i];
+        title=name,
+        xlabel=&quot;α (intercept)&quot;,
+        ylabel=(i == 1 ? &quot;β (slope)&quot; : &quot;&quot;),
+    )
+    xlims!(-2.0, 4.0)
+    ylims!(-2.0, 4.0)
+    scatter!(ax, res.α, res.β; color=(col, 0.65), markersize=8, label=&quot;Particles&quot;)
+    scatter!(ax, [α_true], [β_true]; color=:crimson, marker=:star5, markersize=16, label=&quot;True&quot;)
+    i == 1 &amp;&amp; axislegend(ax; position=:lt)
+end
+
+fig1</code></pre><img src="58b6a68f.png" alt="Example block output" width="900" height="320"/><h2 id="4.-Posterior-Predictive-Regression-Lines-(SVGD)"><a class="docs-heading-anchor" href="#4.-Posterior-Predictive-Regression-Lines-(SVGD)">4. Posterior Predictive Regression Lines (SVGD)</a><a id="4.-Posterior-Predictive-Regression-Lines-(SVGD)-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Posterior-Predictive-Regression-Lines-(SVGD)" title="Permalink"></a></h2><pre><code class="language-julia hljs">x_grid = range(-2.2, 2.2; length=100)
+
+fig2 = Figure(size=(650, 420))
+ax = Axis(fig2[1, 1]; xlabel=&quot;x&quot;, ylabel=&quot;y&quot;, title=&quot;Posterior Predictive Fit (SVGD)&quot;)
+
+# Draw a line for each posterior particle
+for (α_s, β_s) in zip(res_svgd.α, res_svgd.β)
+    lines!(ax, x_grid, α_s .+ β_s .* x_grid; color=(:royalblue, 0.12), linewidth=1.5)
+end
+
+# Posterior mean line and observed data
+α_mean, β_mean = mean(res_svgd.α), mean(res_svgd.β)
+lines!(ax, x_grid, α_mean .+ β_mean .* x_grid; color=:navy, linewidth=3, label=&quot;Posterior mean&quot;)
+lines!(ax, x_grid, α_true .+ β_true .* x_grid; color=:crimson, linestyle=:dash, linewidth=2, label=&quot;True line&quot;)
+scatter!(ax, x, y; color=:black, markersize=7, label=&quot;Observed data&quot;)
+
+axislegend(ax; position=:lt)
+fig2</code></pre><img src="98e89816.png" alt="Example block output" width="650" height="420"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../supported_models/">« Supported Models</a><a class="docs-footer-nextpage" href="../wasserstein_newton_logistic/">Wasserstein Newton Flow »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:22">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

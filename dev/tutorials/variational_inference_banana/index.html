@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Bures–Wasserstein · GeometricInference.jl</title><meta name="title" content="Bures–Wasserstein · GeometricInference.jl"/><meta property="og:title" content="Bures–Wasserstein · GeometricInference.jl"/><meta property="twitter:title" content="Bures–Wasserstein · GeometricInference.jl"/><meta name="description" content="Documentation for GeometricInference.jl."/><meta property="og:description" content="Documentation for GeometricInference.jl."/><meta property="twitter:description" content="Documentation for GeometricInference.jl."/><meta property="og:url" content="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/variational_inference_banana/"/><meta property="twitter:url" content="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/variational_inference_banana/"/><link rel="canonical" href="https://planning-with-geometry.github.io/GeometricInference.jl/tutorials/variational_inference_banana/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">GeometricInference.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../grammar/">Grammar</a></li><li><a class="tocitem" href="../../execution/">Execution</a></li><li><a class="tocitem" href="../../supported_models/">Supported Models</a></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../turing_demo/">Using with Turing models</a></li><li><a class="tocitem" href="../wasserstein_newton_logistic/">Wasserstein Newton Flow</a></li><li class="is-active"><a class="tocitem" href>Bures–Wasserstein</a><ul class="internal"><li><a class="tocitem" href="#1.-Generate-Synthetic-Observations"><span>1. Generate Synthetic Observations</span></a></li><li><a class="tocitem" href="#2.-Define-the-Turing-Model"><span>2. Define the Turing Model</span></a></li><li><a class="tocitem" href="#3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)"><span>3. Exact 2D Posterior on a Grid (Ground Truth)</span></a></li><li><a class="tocitem" href="#4.-Configure-the-Three-Compositional-VI-Samplers"><span>4. Configure the Three Compositional VI Samplers</span></a></li><li><a class="tocitem" href="#5.-Run-the-Flows-and-Track-Per-Step-Diagnostics"><span>5. Run the Flows and Track Per-Step Diagnostics</span></a></li><li><a class="tocitem" href="#6.-2D-Posterior-Contours-and-Particle-Clouds"><span>6. 2D Posterior Contours &amp; Particle Clouds</span></a></li><li><a class="tocitem" href="#7.-Per-Step-Convergence-Comparison"><span>7. Per-Step Convergence Comparison</span></a></li><li><a class="tocitem" href="#Summary"><span>Summary</span></a></li></ul></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Bures–Wasserstein</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Bures–Wasserstein</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/planning-with-geometry/GeometricInference.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/planning-with-geometry/GeometricInference.jl/blob/main/docs/src/tutorials/variational_inference_banana.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Compositional-Variational-Inference-on-a-Nonlinear-Sensor-Model"><a class="docs-heading-anchor" href="#Compositional-Variational-Inference-on-a-Nonlinear-Sensor-Model">Compositional Variational Inference on a Nonlinear Sensor Model</a><a id="Compositional-Variational-Inference-on-a-Nonlinear-Sensor-Model-1"></a><a class="docs-heading-anchor-permalink" href="#Compositional-Variational-Inference-on-a-Nonlinear-Sensor-Model" title="Permalink"></a></h1><p>Standard Gaussian variational inference (VI) is fast and structured, but it can only approximate the target posterior with an ellipsoid. When the posterior has strong nonlinear curvature, a purely Gaussian approximation either misses the tails or smears probability mass into low-density regions.</p><p>In this tutorial we use <code>GeometricInference.jl</code>&#39;s <strong>compositional grammar</strong> to build and compare three variational and hybrid particle flows on a 2D nonlinear quadratic sensor model:</p><p class="math-container">\[\theta_1, \theta_2 \sim \mathcal{N}(0, 2^2), \qquad
+  y_i \sim \mathcal{N}\!\left(\theta_2 - b\,\theta_1^2,\; \sigma^2\right).\]</p><p>Because the observations only constrain the nonlinear combination <span>$\theta_2 - b\,\theta_1^2$</span>, the posterior concentrates along a <strong>curved banana-shaped ridge</strong>.</p><p>We compare three flows constructed from the same building blocks:</p><ol><li><strong>Bures–Wasserstein VI (BW-VI):</strong> <code>Wasserstein() ↓ FullRankGaussian()</code> — projects the Wasserstein gradient flow onto the Gaussian submanifold.</li><li><strong>BW-VI ⊕ SVGD:</strong> <code>(Wasserstein() ↓ FullRankGaussian()) ⊕ 0.5 * Stein(MedianRBF())</code> — combines global Gaussian transport with nonparametric Stein Variational Gradient Descent so particles can bend along the ridge.</li><li><strong>BW-VI ⊕ Newton–Stein (SVN):</strong> <code>(Wasserstein() ↓ FullRankGaussian()) ⊕ 0.5 * (Newton() * Stein(MedianRBF()))</code> — preconditions the Stein flow with local curvature information.</li></ol><pre><code class="language-julia hljs">using GeometricInference
+using Turing
+using AbstractMCMC
+using ADTypes: AutoForwardDiff
+using Distributions
+using LogExpFunctions: logsumexp
+using LinearAlgebra
+using Statistics
+using Random
+using CairoMakie</code></pre><h2 id="1.-Generate-Synthetic-Observations"><a class="docs-heading-anchor" href="#1.-Generate-Synthetic-Observations">1. Generate Synthetic Observations</a><a id="1.-Generate-Synthetic-Observations-1"></a><a class="docs-heading-anchor-permalink" href="#1.-Generate-Synthetic-Observations" title="Permalink"></a></h2><p>We fix the curvature parameter <span>$b = 0.3$</span> and observation noise <span>$\sigma = 0.6$</span>, and observe five scalar sensor measurements.</p><pre><code class="language-julia hljs">rng = MersenneTwister(42)
+
+b_true = 0.3
+σ_obs = 0.6
+y_obs = [0.2, -0.3, 0.5, 0.1, -0.1]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">5-element Vector{Float64}:
+  0.2
+ -0.3
+  0.5
+  0.1
+ -0.1</code></pre><h2 id="2.-Define-the-Turing-Model"><a class="docs-heading-anchor" href="#2.-Define-the-Turing-Model">2. Define the Turing Model</a><a id="2.-Define-the-Turing-Model-1"></a><a class="docs-heading-anchor-permalink" href="#2.-Define-the-Turing-Model" title="Permalink"></a></h2><p><code>GeometricInference.jl</code> works directly with any <code>Turing.jl</code> model via the <code>LogDensityProblems</code> interface.</p><pre><code class="language-julia hljs">@model function quadratic_sensor(y; b=0.3, σ=0.6)
+    θ₁ ~ Normal(0.0, 2.0)
+    θ₂ ~ Normal(0.0, 2.0)
+    for i in eachindex(y)
+        y[i] ~ Normal(θ₂ - b * θ₁^2, σ)
+    end
+end
+
+model = quadratic_sensor(y_obs; b=b_true, σ=σ_obs)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">DynamicPPL.Model{typeof(Main.quadratic_sensor), (:y,), (:b, :σ), (), Tuple{Vector{Float64}}, Tuple{Float64, Float64}, DynamicPPL.DefaultContext, false}(Main.quadratic_sensor, (y = [0.2, -0.3, 0.5, 0.1, -0.1],), (b = 0.3, σ = 0.6), DynamicPPL.DefaultContext())</code></pre><h2 id="3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)"><a class="docs-heading-anchor" href="#3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)">3. Exact 2D Posterior on a Grid (Ground Truth)</a><a id="3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)-1"></a><a class="docs-heading-anchor-permalink" href="#3.-Exact-2D-Posterior-on-a-Grid-(Ground-Truth)" title="Permalink"></a></h2><p>Since the parameter space is 2D, we can evaluate the unnormalized log-density on a dense grid and normalize it numerically. This gives us exact reference contours, posterior means, and marginal standard deviations for benchmarking.</p><pre><code class="language-julia hljs">function log_unnorm_posterior(θ₁, θ₂, y, b, σ)
+    lp = logpdf(Normal(0.0, 2.0), θ₁) + logpdf(Normal(0.0, 2.0), θ₂)
+    for yi in y
+        lp += logpdf(Normal(θ₂ - b * θ₁^2, σ), yi)
+    end
+    return lp
+end
+
+θ₁_grid = range(-4.5, 4.5; length=200)
+θ₂_grid = range(-1.5, 5.0; length=200)
+d1 = step(θ₁_grid)
+d2 = step(θ₂_grid)
+
+log_Z = [log_unnorm_posterior(t1, t2, y_obs, b_true, σ_obs) for t1 in θ₁_grid, t2 in θ₂_grid]
+post_grid = exp.(log_Z .- (logsumexp(log_Z) + log(d1 * d2)))
+
+marg_1 = vec(sum(post_grid; dims=2)) .* d2
+marg_2 = vec(sum(post_grid; dims=1)) .* d1
+
+μ_exact = [sum(θ₁_grid .* marg_1) * d1, sum(θ₂_grid .* marg_2) * d2]
+σ_exact = [
+    sqrt(sum((θ₁_grid .- μ_exact[1]) .^ 2 .* marg_1) * d1),
+    sqrt(sum((θ₂_grid .- μ_exact[2]) .^ 2 .* marg_2) * d2),
+]
+
+println(&quot;Exact posterior mean: &quot;, round.(μ_exact; digits=4))
+println(&quot;Exact posterior std:  &quot;, round.(σ_exact; digits=4))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Exact posterior mean: [-0.0, 0.681]
+Exact posterior std:  [1.4298, 0.7735]</code></pre><h2 id="4.-Configure-the-Three-Compositional-VI-Samplers"><a class="docs-heading-anchor" href="#4.-Configure-the-Three-Compositional-VI-Samplers">4. Configure the Three Compositional VI Samplers</a><a id="4.-Configure-the-Three-Compositional-VI-Samplers-1"></a><a class="docs-heading-anchor-permalink" href="#4.-Configure-the-Three-Compositional-VI-Samplers" title="Permalink"></a></h2><p>A few details on the grammar:</p><ul><li><code>↓</code> projects a geometry onto a variational family (<code>FullRankGaussian()</code>).</li><li><code>⊕</code> forms a <code>SumGeometry</code>; <code>GeometricSampler</code> automatically selects second-order <code>Strang(dt)</code> operator splitting for composite flows.</li><li><code>*</code> applies a scalar weight or a preconditioner (such as <code>Newton()</code>).</li></ul><p>Because the curved ridge has steep local gradients orthogonal to the banana, we use a conservative step size <code>dt = 0.005</code> for stability.</p><pre><code class="language-julia hljs">n_particles = 100
+n_steps = 250
+dt = 0.005
+ad = AutoForwardDiff()
+
+sampler_bw = GeometricSampler(
+    GradientFlow(Wasserstein() ↓ FullRankGaussian());
+    dt=dt,
+    n_particles=n_particles,
+    ad=ad,
+)
+
+sampler_bw_svgd = GeometricSampler(
+    GradientFlow((Wasserstein() ↓ FullRankGaussian()) ⊕ 0.5 * Stein(MedianRBF()));
+    dt=dt,
+    n_particles=n_particles,
+    ad=ad,
+)
+
+sampler_bw_svn = GeometricSampler(
+    GradientFlow((Wasserstein() ↓ FullRankGaussian()) ⊕ 0.5 * (Newton() * Stein(MedianRBF())));
+    dt=dt,
+    n_particles=n_particles,
+    ad=ad,
+)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">GeometricSampler{GradientFlow{KL, SumGeometry{Tuple{ProjectedGeometry{Wasserstein, FullRankGaussian}, ScaledGeometry{Float64, PreconditionedGeometry{Newton, Stein{MedianRBF}}}}}}, ParticleCloud, Strang, ADTypes.AutoForwardDiff{nothing, Nothing}}(GradientFlow(KL, (Wasserstein) ↓ FullRankGaussian ⊕ 0.5 * Newton * Stein(MedianRBF())), ParticleCloud(100), Strang(0.005), ADTypes.AutoForwardDiff())</code></pre><h2 id="5.-Run-the-Flows-and-Track-Per-Step-Diagnostics"><a class="docs-heading-anchor" href="#5.-Run-the-Flows-and-Track-Per-Step-Diagnostics">5. Run the Flows and Track Per-Step Diagnostics</a><a id="5.-Run-the-Flows-and-Track-Per-Step-Diagnostics-1"></a><a class="docs-heading-anchor-permalink" href="#5.-Run-the-Flows-and-Track-Per-Step-Diagnostics" title="Permalink"></a></h2><p>We run all three samplers from the same random seed and record two dimensionless error metrics at every step:</p><ul><li><strong>Standardized mean error:</strong> <span>$\|\,(\hat\mu - \mu) / \sigma\,\|_2$</span></li><li><strong>Relative std error:</strong> <span>$\|\,(\hat\sigma - \sigma) / \sigma\,\|_2$</span></li></ul><pre><code class="language-julia hljs">function run_with_diagnostics(rng, model, sampler, n_steps, μ_ref, σ_ref)
+    mean_err = Vector{Float64}(undef, n_steps)
+    std_err = Vector{Float64}(undef, n_steps)
+
+    transition, state = AbstractMCMC.step(rng, model, sampler)
+    for k in 1:n_steps
+        X = transition.particles
+        μ_hat = vec(mean(X; dims=2))
+        σ_hat = vec(std(X; dims=2))
+        mean_err[k] = norm((μ_hat .- μ_ref) ./ σ_ref)
+        std_err[k] = norm((σ_hat .- σ_ref) ./ σ_ref)
+        if k &lt; n_steps
+            transition, state = AbstractMCMC.step(rng, model, sampler, state)
+        end
+    end
+    return transition.particles, mean_err, std_err
+end
+
+X_bw, mean_err_bw, std_err_bw = run_with_diagnostics(
+    MersenneTwister(101), model, sampler_bw, n_steps, μ_exact, σ_exact
+)
+X_svgd, mean_err_svgd, std_err_svgd = run_with_diagnostics(
+    MersenneTwister(101), model, sampler_bw_svgd, n_steps, μ_exact, σ_exact
+)
+X_svn, mean_err_svn, std_err_svn = run_with_diagnostics(
+    MersenneTwister(101), model, sampler_bw_svn, n_steps, μ_exact, σ_exact
+)
+
+for (name, X_mat) in [
+    (&quot;BW-VI&quot;, X_bw),
+    (&quot;BW-VI ⊕ SVGD&quot;, X_svgd),
+    (&quot;BW-VI ⊕ SVN&quot;, X_svn),
+]
+    μ_hat = round.(vec(mean(X_mat; dims=2)); digits=3)
+    σ_hat = round.(vec(std(X_mat; dims=2)); digits=3)
+    println(rpad(name, 14), &quot; mean = &quot;, μ_hat, &quot;, std = &quot;, σ_hat)
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">BW-VI          mean = [-0.102, 0.245], std = [0.75, 0.291]
+BW-VI ⊕ SVGD   mean = [-0.106, 0.288], std = [0.849, 0.33]
+BW-VI ⊕ SVN    mean = [0.057, 0.437], std = [1.112, 0.504]</code></pre><h2 id="6.-2D-Posterior-Contours-and-Particle-Clouds"><a class="docs-heading-anchor" href="#6.-2D-Posterior-Contours-and-Particle-Clouds">6. 2D Posterior Contours &amp; Particle Clouds</a><a id="6.-2D-Posterior-Contours-and-Particle-Clouds-1"></a><a class="docs-heading-anchor-permalink" href="#6.-2D-Posterior-Contours-and-Particle-Clouds" title="Permalink"></a></h2><p>Overlaying the final particle clouds on the exact posterior contours shows the geometric difference between pure Gaussian VI and the hybrid flows:</p><ul><li><strong>BW-VI</strong> fits the best Gaussian ellipsoid to the banana, leaving particles off the curved ridge.</li><li><strong>BW-VI ⊕ SVGD</strong> and <strong>BW-VI ⊕ Newton–Stein</strong> allow the ensemble to bend nonparametrically along the high-density ridge while retaining the fast global transport of Bures–Wasserstein VI.</li></ul><pre><code class="language-julia hljs">methods = [
+    (&quot;Bures–Wasserstein VI&quot;, X_bw, :steelblue),
+    (&quot;BW-VI ⊕ SVGD&quot;, X_svgd, :seagreen),
+    (&quot;BW-VI ⊕ Newton–Stein&quot;, X_svn, :darkorange),
+]
+
+fig_2d = Figure(size=(1150, 380))
+
+for (col_idx, (title_str, X_mat, col)) in enumerate(methods)
+    ax = Axis(
+        fig_2d[1, col_idx];
+        title=title_str,
+        xlabel=&quot;θ₁&quot;,
+        ylabel=&quot;θ₂&quot;,
+    )
+    contour!(ax, θ₁_grid, θ₂_grid, post_grid; levels=8, color=(:black, 0.55), linewidth=1.2)
+    scatter!(ax, X_mat[1, :], X_mat[2, :]; color=(col, 0.7), markersize=7, label=&quot;Particles&quot;)
+    scatter!(ax, [μ_exact[1]], [μ_exact[2]]; color=:red, marker=:star5, markersize=15, label=&quot;Exact mean&quot;)
+    xlims!(ax, first(θ₁_grid), last(θ₁_grid))
+    ylims!(ax, first(θ₂_grid), last(θ₂_grid))
+    axislegend(ax; position=:lt)
+end
+
+fig_2d</code></pre><img src="f864866e.png" alt="Example block output" width="1150" height="380"/><h2 id="7.-Per-Step-Convergence-Comparison"><a class="docs-heading-anchor" href="#7.-Per-Step-Convergence-Comparison">7. Per-Step Convergence Comparison</a><a id="7.-Per-Step-Convergence-Comparison-1"></a><a class="docs-heading-anchor-permalink" href="#7.-Per-Step-Convergence-Comparison" title="Permalink"></a></h2><p>Finally, we compare how quickly each flow reduces the standardized mean and standard deviation errors over the course of optimization.</p><pre><code class="language-julia hljs">steps = 1:n_steps
+fig_conv = Figure(size=(850, 360))
+
+ax1 = Axis(
+    fig_conv[1, 1];
+    title=&quot;Standardized Mean Error vs. Step&quot;,
+    xlabel=&quot;Step&quot;,
+    ylabel=&quot;‖(μ̂ − μ) / σ‖₂&quot;,
+    yscale=log10,
+)
+lines!(ax1, steps, mean_err_bw; color=:steelblue, linewidth=2.2, label=&quot;BW-VI&quot;)
+lines!(ax1, steps, mean_err_svgd; color=:seagreen, linewidth=2.2, label=&quot;BW-VI ⊕ SVGD&quot;)
+lines!(ax1, steps, mean_err_svn; color=:darkorange, linewidth=2.2, label=&quot;BW-VI ⊕ SVN&quot;)
+axislegend(ax1; position=:rt)
+
+ax2 = Axis(
+    fig_conv[1, 2];
+    title=&quot;Relative Std Error vs. Step&quot;,
+    xlabel=&quot;Step&quot;,
+    ylabel=&quot;‖(σ̂ − σ) / σ‖₂&quot;,
+    yscale=log10,
+)
+lines!(ax2, steps, std_err_bw; color=:steelblue, linewidth=2.2, label=&quot;BW-VI&quot;)
+lines!(ax2, steps, std_err_svgd; color=:seagreen, linewidth=2.2, label=&quot;BW-VI ⊕ SVGD&quot;)
+lines!(ax2, steps, std_err_svn; color=:darkorange, linewidth=2.2, label=&quot;BW-VI ⊕ SVN&quot;)
+axislegend(ax2; position=:rt)
+
+fig_conv</code></pre><img src="5ef50b22.png" alt="Example block output" width="850" height="360"/><h2 id="Summary"><a class="docs-heading-anchor" href="#Summary">Summary</a><a id="Summary-1"></a><a class="docs-heading-anchor-permalink" href="#Summary" title="Permalink"></a></h2><ul><li>Pure <strong>Bures–Wasserstein VI</strong> (<code>Wasserstein() ↓ FullRankGaussian()</code>) rapidly captures the global location and scale, but is limited to an elliptical approximation.</li><li>Composing it with <strong>Stein</strong> or <strong>Newton–Stein</strong> flows via <code>⊕</code> lets the particles adapt to non-Gaussian curvature with a single-line change to the sampler specification.</li></ul><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../wasserstein_newton_logistic/">« Wasserstein Newton Flow</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:22">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
