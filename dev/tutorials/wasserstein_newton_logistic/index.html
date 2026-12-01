@@ -82,18 +82,18 @@ post_grid = exp.(log_Z_grid .- log_norm)</code></pre><pre class="documenter-exam
  1.91051e-51  1.32923e-50  8.89446e-50     2.65528e-49  1.41525e-49
  4.22326e-52  2.93467e-51  1.96188e-50     1.1041e-49   5.893e-50</code></pre><p>Exact marginals</p><pre><code class="language-julia hljs">marg_β₀ = vec(sum(post_grid; dims=2)) .* dβ₁
 marg_β₁ = vec(sum(post_grid; dims=1)) .* dβ₀</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">200-element Vector{Float64}:
- 5.291604157899354e-25
- 4.1951931459920245e-24
+ 5.291604157899355e-25
+ 4.195193145992025e-24
  3.1744747883678676e-23
  2.2929624345087526e-22
- 1.581238312912091e-21
- 1.0412692324791061e-20
+ 1.5812383129120909e-21
+ 1.041269232479106e-20
  6.549424702515528e-20
  3.9359094150872107e-19
- 2.2606520910340017e-18
- 1.2414535060248592e-17
+ 2.260652091034002e-18
+ 1.241453506024859e-17
  ⋮
- 4.6237436643733475e-17
+ 4.623743664373349e-17
  2.759955138391874e-17
  1.645213537637478e-17
  9.794015765183605e-18
@@ -224,4 +224,4 @@ lines!(ax2, steps, std_err_w; color=:steelblue, linewidth=2.2, label=&quot;Wasse
 lines!(ax2, steps, std_err_wn; color=:darkorange, linewidth=2.2, label=&quot;Wasserstein Newton&quot;)
 axislegend(ax2; position=:rt)
 
-fig_conv</code></pre><img src="525563e8.png" alt="Example block output" width="850" height="360"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../turing_demo/">« Using with Turing models</a><a class="docs-footer-nextpage" href="../variational_inference_banana/">Bures–Wasserstein »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:22">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+fig_conv</code></pre><img src="525563e8.png" alt="Example block output" width="850" height="360"/><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../turing_demo/">« Using with Turing models</a><a class="docs-footer-nextpage" href="../variational_inference_banana/">Bures–Wasserstein »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:39">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
