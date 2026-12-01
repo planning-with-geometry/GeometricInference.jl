@@ -1,7 +1,9 @@
 using GeometricInference
 using Documenter
 
-DocMeta.setdocmeta!(GeometricInference, :DocTestSetup, :(using GeometricInference); recursive=true)
+DocMeta.setdocmeta!(
+    GeometricInference, :DocTestSetup, :(using GeometricInference); recursive=true
+)
 
 makedocs(;
     modules=[GeometricInference],
@@ -12,12 +14,9 @@ makedocs(;
         edit_link="main",
         assets=String[],
     ),
-    pages=[
-        "Home" => "index.md",
-    ],
+    pages=["Home" => "index.md"],
 )
 
 deploydocs(;
-    repo="github.com/planning-with-geometry/GeometricInference.jl",
-    devbranch="main",
+    repo="github.com/planning-with-geometry/GeometricInference.jl", devbranch="main"
 )
