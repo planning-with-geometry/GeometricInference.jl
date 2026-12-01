@@ -1,5 +1,5 @@
 using Test
 
 @testset "GeometricInference.jl" begin
-    include("geometries.jl")
+    include("grammar_tests.jl")
 end
