@@ -118,6 +118,7 @@ If you use `GeometricInference.jl` in your research, please cite:
       author={Amirabbas Asadi},
       year={2026},
       publisher={alphaXiv},
+      doi={10.83249/c37a-qg13},
       url={https://www.alphaxiv.org/abs/2611.planning-geometry-probabilistic-inference},
 }
 ```
