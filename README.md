@@ -2,6 +2,8 @@
 
 **A Geometric Grammar of Probabilistic Inference**
 
+**⚠️ This package is highly experimental. Expect breaking changes without notice.**
+
 <img width="2175" height="744" alt="GeometricInference.jl" src="https://github.com/user-attachments/assets/001b771a-b3ab-43e6-8153-46e54a52533f" />
 
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://planning-with-geometry.github.io/GeometricInference.jl/stable/)
