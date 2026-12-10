@@ -91,6 +91,38 @@ end
         @test isapprox(weighted_mean, target.μ; atol=0.4)
     end
 
+    @testset "FisherRao is the Fisher-Rao flow of KL" begin
+        # Samples from π have log(ρ/π) ≈ const and the weights must stay near uniform.
+        # Without the log ρ term they concentrate on the mode of π.
+        std_model = AbstractMCMC.LogDensityModel(GaussianTarget(zeros(2)))
+        flow = GradientFlow(FisherRao())
+        sampler = GeometricSampler(
+            flow;
+            dt=0.1,
+            n_particles=300,
+            representation=WeightedParticles(300; ess_threshold=0.0),
+        )
+        chain = AbstractMCMC.sample(rng, std_model, sampler, 50; progress=false)
+        @test last(chain).ess > 0.7 * 300
+
+        # Wasserstein ⊕ FisherRao must keep the variance of π as well as its mean.
+        wfr = GeometricSampler(
+            GradientFlow(Wasserstein() ⊕ 0.5 * FisherRao()); dt=0.05, n_particles=150
+        )
+        vars = Float64[]
+        for r in 1:5
+            ch = AbstractMCMC.sample(
+                MersenneTwister(r), std_model, wfr, 400; progress=false
+            )
+            for t in ch[201:end]
+                w = exp.(t.logweights)
+                μ = t.particles * w
+                push!(vars, sum(w' .* abs2.(t.particles .- μ)) / 2)
+            end
+        end
+        @test isapprox(mean(vars), 1.0; atol=0.15)
+    end
+
     @testset "Stein (SVGD)" begin
         for k in (RBFKernel(), MedianRBF())
             flow = GradientFlow(Stein(k))
@@ -108,7 +140,7 @@ end
         # Weighted SVGD via Strang splitting
         flow_wsvgd = GradientFlow(Stein(MedianRBF()) ⊕ 0.5 * FisherRao())
         sampler = GeometricSampler(flow_wsvgd; dt=0.05, n_particles=50)
-        chain = AbstractMCMC.sample(rng, model, sampler, 100; progress=false)
+        chain = AbstractMCMC.sample(rng, model, sampler, 1000; progress=false)
         w = exp.(chain[end].logweights)
         @test all(isfinite, chain[end].particles)
         @test isapprox(chain[end].particles * w, target.μ; atol=0.4)
