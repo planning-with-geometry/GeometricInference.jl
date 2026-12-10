@@ -92,9 +92,11 @@ $$x_i \leftarrow x_i + \Delta t\,\nabla \log \pi(x_i) + \sqrt{2\Delta t}\,\xi_i,
 
 ### Fisher–Rao (`FisherRao()`)
 
-Reweighting along the log-density followed by normalization:
+Fisher–Rao gradient flow of $\mathrm{KL}(\rho \,\|\, \pi)$, $\partial_t \rho = -\rho\,(f - \mathbb{E}_\rho f)$ with $f = \log(\rho/\pi)$. On weighted particles, followed by normalisation (which removes $\mathbb{E}_\rho f$):
 
-$$\log w_i \leftarrow \log w_i + \Delta t\,\log \pi(x_i), \qquad \log w_i \leftarrow \log w_i - \operatorname{logsumexp}(\log w)$$
+$$\log w_i \leftarrow \log w_i + \Delta t\,\big(\log \pi(x_i) - \log \hat\rho(x_i)\big), \qquad \log w_i \leftarrow \log w_i - \operatorname{logsumexp}(\log w)$$
+
+$\hat\rho$ is a weighted Gaussian kernel density estimate with an isotropic Silverman bandwidth. Its kernel centres are shrunk towards the weighted mean so the estimate keeps the weighted sample variance. The cost per step is $O(N^2 d)$, and the estimate degrades as $d$ grows. With a single particle the step is the identity.
 
 When using `WeightedParticles`, systematic resampling is performed whenever $\mathrm{ESS} = \left(\sum_i w_i^2\right)^{-1} < \text{ess\_threshold} \cdot N$, resetting log-weights to $-\log N$.
 

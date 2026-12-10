@@ -105,15 +105,50 @@ function step_geometry!(
     return state
 end
 
+# Log of a weighted Gaussian KDE at every particle, up to an additive constant shared by
+# all particles (it cancels in the weight normalisation). The bandwidth is isotropic,
+# from Silverman's rule with the effective sample size. Kernel centres are shrunk towards
+# the weighted mean (West, 1993) so the estimate has the weighted sample variance. An
+# unshrunk KDE adds h² to it. The flow's fixed point then has variance 1 - h², a bias
+# of 15–20% for N ≈ 100–300.
+function _log_kde(X::AbstractMatrix{T}, w::AbstractVector{T}) where {T}
+    d, N = size(X)
+    μ = X * w
+    σ2 = max(sum(w[j] * sum(abs2, view(X, :, j) .- μ) for j in 1:N) / d, T(1e-12))
+    neff = inv(sum(abs2, w))
+    h2 = min(σ2 * (T(4) / ((d + 2) * neff))^(T(2) / (d + 4)), T(0.99) * σ2)
+    shrink = sqrt(one(T) - h2 / σ2)
+    C = μ .+ shrink .* (X .- μ)
+    logρ = Vector{T}(undef, N)
+    terms = Vector{T}(undef, N)
+    for i in 1:N
+        xi = view(X, :, i)
+        for j in 1:N
+            terms[j] = log(w[j]) - sum(abs2, xi .- view(C, :, j)) / (2h2)
+        end
+        logρ[i] = _logsumexp(terms)
+    end
+    return logρ
+end
+
 # --- Base Geometry: FisherRao (weighted particles + ESS resampling) ---
+#
+# Fisher-Rao gradient flow of KL(ρ ‖ π): ∂ₜρ = -ρ (f - E_ρ f) with f = log(ρ/π).
+# On weighted particles the update is d log wᵢ = Δt (log π(xᵢ) - log ρ̂(xᵢ)).
+# The normalisation removes the E_ρ f term. ρ̂ is a weighted Gaussian KDE. With log π alone
+# the flow minimises the potential energy and puts all weight on the mode of π.
 function step_geometry!(
     rng, state::ParticleState, ::FisherRao, ℓ, int::ForwardEuler, sampler
 )
     dt = int.dt
     N = size(state.particles, 2)
-    for i in 1:N
-        x = @view state.particles[:, i]
-        state.logweights[i] += dt * LogDensityProblems.logdensity(ℓ, x)
+    if N > 1
+        w = exp.(state.logweights)
+        logρ̂ = _log_kde(state.particles, w)
+        for i in 1:N
+            x = @view state.particles[:, i]
+            state.logweights[i] += dt * (LogDensityProblems.logdensity(ℓ, x) - logρ̂[i])
+        end
     end
     _normalize_logweights!(state.logweights)
 
