@@ -58,7 +58,9 @@ For single-particle states (`N == 1`), `ParticleState` also implements `Abstract
 |---|---|---|
 | `ForwardEuler` | `ForwardEuler(dt)` | Single-step explicit update with step size `dt` |
 | `LieTrotter` | `LieTrotter(dt)` | Sequential first-order operator splitting over terms of a `SumGeometry` |
-| `Strang` | `Strang(dt)` | Symmetric second-order operator splitting over terms of a `SumGeometry` |
+| `Strang` | `Strang(dt)` | Symmetric composition over terms of a `SumGeometry`, using `ForwardEuler` substeps |
+
+`Strang` advances the leading terms by half steps, the last term by a full step, and the leading terms again in reverse order by half steps. Classical Strang splitting is second-order for sufficiently smooth deterministic flows with exact (or at least second-order accurate) subflow integration. The current implementation uses `ForwardEuler` for each substep, so the symmetric arrangement does not in general provide second-order accuracy; for smooth deterministic Euler subflows the global order is generally one. Stochastic convergence order requires a separate analysis.
 
 For `ScaledGeometry(α, G)`, the step size passed to `G` is scaled to `α * dt`.
 
